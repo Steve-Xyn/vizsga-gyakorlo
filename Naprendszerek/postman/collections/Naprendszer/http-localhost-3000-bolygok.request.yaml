@@ -1,0 +1,5 @@
+$kind: http-request
+name: http://localhost:3000/bolygok
+url: http://localhost:3000/bolygok
+method: GET
+order: 1796213695324
