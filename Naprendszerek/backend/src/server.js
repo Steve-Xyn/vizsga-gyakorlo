@@ -33,9 +33,9 @@ app.get("/api/bolygok", (req, res) => {
 });
 
 
-app.delete("/api/torles", (req, res) => {
+app.delete("/torles/:id", (req, res) => {
 
-    const { id } = req.body;
+    const { id } = req.params;
 
     db.query(
         "DELETE FROM bolygok WHERE bolygo_id = ?",
