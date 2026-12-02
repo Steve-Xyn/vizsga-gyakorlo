@@ -10,9 +10,8 @@ app.use(cors());
 app.use(express.json());
 
 
-// 1. Bolygók listázása
 
-app.get("/api/bolygok", (req, res) => {
+app.get("/bolygok", (req, res) => {
 
     const sql = `
         SELECT
@@ -55,7 +54,7 @@ app.delete("/torles/:id", (req, res) => {
 
 
 
-app.post("/api/ujbolygo", (req, res) => {
+app.post("/ujbolygo", (req, res) => {
 
     const {
         neve,
@@ -111,10 +110,10 @@ app.post("/api/ujbolygo", (req, res) => {
 
 
 
-app.get("/api/tipusok", (req, res) => {
+app.get("/tipusok", (req, res) => {
 
     db.query(
-        "SELECT * FROM tipusok",
+        "SELECT * FROM bolygo_tipusok",
         (err, results) => {
 
             if (err) {
@@ -129,5 +128,5 @@ app.get("/api/tipusok", (req, res) => {
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-    console.log(`Szerver fut a http://${PORT} porton`);
+    console.log(`Szerver fut a http://localhost:${PORT} porton`);
 });
