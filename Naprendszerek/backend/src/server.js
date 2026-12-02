@@ -10,20 +10,22 @@ app.use(cors());
 app.use(express.json());
 
 
-
+// Összes bolygó lekérése
 app.get("/bolygok", (req, res) => {
 
     const sql = `
         SELECT
-            b.*,
-            t.tipus_neve
-        FROM bolygok b
-        INNER JOIN tipusok t
-        ON b.tipus_id = t.tipus_id
+            bolygok.*,
+            bolygo_tipusok.tipus_neve
+        FROM bolygok
+        INNER JOIN bolygo_tipusok
+            ON bolygok.tipus_id = bolygo_tipusok.tipus_id
     `;
 
     db.query(sql, (err, results) => {
+
         if (err) {
+            console.log(err);
             return res.status(500).json(err);
         }
 
@@ -32,9 +34,10 @@ app.get("/bolygok", (req, res) => {
 });
 
 
+// Törlés
 app.delete("/torles/:id", (req, res) => {
 
-    const { id } = req.params;
+    const id = req.params.id;
 
     db.query(
         "DELETE FROM bolygok WHERE bolygo_id = ?",
@@ -45,6 +48,12 @@ app.delete("/torles/:id", (req, res) => {
                 return res.status(500).json(err);
             }
 
+            if (result.affectedRows === 0) {
+                return res.status(404).json({
+                    message: "Nincs ilyen bolygó"
+                });
+            }
+
             res.json({
                 message: "Sikeres törlés"
             });
@@ -53,7 +62,7 @@ app.delete("/torles/:id", (req, res) => {
 });
 
 
-
+// Új bolygó felvétele
 app.post("/ujbolygo", (req, res) => {
 
     const {
@@ -109,7 +118,7 @@ app.post("/ujbolygo", (req, res) => {
 });
 
 
-
+// Bolygótípusok lekérése
 app.get("/tipusok", (req, res) => {
 
     db.query(
@@ -124,6 +133,7 @@ app.get("/tipusok", (req, res) => {
         }
     );
 });
+
 
 const PORT = process.env.PORT || 5000;
 
