@@ -1,78 +1,24 @@
-# React + TypeScript + Vite
+# Naprendszer – React frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A frontend a `naprendszer_gyakorlo` PDF (frontend rész, 6–13. oldal) és a `WEB.zip` mintafájljai alapján készült. Meglévő Vite / React Compiler / TypeScript projekt.
 
-Currently, two official plugins are available:
+## Indítás
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Indítsd el a meglévő backend szervert (`backend/src/server.js`, alapértelmezett port 5000), és gondoskodj a MySQL-kapcsolatról.
+2. A `frontend` mappában futtasd: `npm install`, majd `npm run dev`.
+3. Nyisd meg a Vite által kiírt URL-t (általában http://localhost:5173).
 
-## React Compiler
+A Vite a `/api` útvonalakat a `http://localhost:5000` backendhez továbbítja, eltávolítva a `/api` előtagot. A React oldalak útvonalai: `/`, `/bolygok`, `/hozzaadas`, `/bolygotorles`.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## API
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+- `GET /bolygok`
+- `GET /tipusok`
+- `POST /ujbolygo`
+- `DELETE /torles/:id`
 
-## Expanding the ESLint configuration
+A kép URL-jének űrlapmezője szerepel a frontendben, és a POST-kérésben is továbbítódik. **A jelenlegi backend nem menti el az `url` mezőt**, ezért a frontend a hozzáadott bolygó képét átmenetileg a böngésző `localStorage` tárolójában őrzi. Tartós, minden felhasználó számára látható mentéshez backend- és adatbázis-módosítás szükséges; a backend mappát ez a változtatás nem érinti.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+A fénysebességű utazás számítása a PDF mintájának egyszerűsített `1 AU ≈ 1 nap` becslését követi. Ez tudományosan nem valós: fénysebességnél 1 AU kb. 8 perc 19 másodperc.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+A Bootstrap 5.3.9 CSS- és JS-fájlja CDN-ről töltődik be; offline futtatáshoz a fájlokat helyben kell kiszolgálni.
