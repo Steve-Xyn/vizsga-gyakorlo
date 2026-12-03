@@ -1,24 +1,28 @@
-# Naprendszer – React frontend
+# Naprendszer – React / TypeScript frontend
 
-A frontend a `naprendszer_gyakorlo` PDF (frontend rész, 6–13. oldal) és a `WEB.zip` mintafájljai alapján készült. Meglévő Vite / React Compiler / TypeScript projekt.
+A **PDF 6–13. oldalának frontend követelményei** és a kapott `WEB.zip` alapján készült. A már létrehozott Vite + React Compiler + TypeScript projektet használja, nem kell új Vite-projektet létrehozni.
 
 ## Indítás
 
-1. Indítsd el a meglévő backend szervert (`backend/src/server.js`, alapértelmezett port 5000), és gondoskodj a MySQL-kapcsolatról.
-2. A `frontend` mappában futtasd: `npm install`, majd `npm run dev`.
-3. Nyisd meg a Vite által kiírt URL-t (általában http://localhost:5173).
+1. A meglévő `Naprendszerek/backend` mappából indítsd el az Express szervert: `node src/server.js`. Alapértelmezés szerint a 5000-es porton figyel. A MySQL-adatbázisnak is működnie kell.
+2. A `Naprendszerek/frontend` mappában futtasd: `npm install`, majd `npm run dev`.
+3. Nyisd meg a Vite által kiírt címet (alapesetben `http://localhost:5173`).
 
-A Vite a `/api` útvonalakat a `http://localhost:5000` backendhez továbbítja, eltávolítva a `/api` előtagot. A React oldalak útvonalai: `/`, `/bolygok`, `/hozzaadas`, `/bolygotorles`.
+A fejlesztői proxy a `/api` hívásokat átirányítja a `http://localhost:5000` címre, és leveszi az `/api` előtagot. Az éles API alapcíme a `VITE_API_BASE_URL` értékkel állítható be.
 
-## API
+## Oldalak
 
-- `GET /bolygok`
-- `GET /tipusok`
-- `POST /ujbolygo`
-- `DELETE /torles/:id`
+- `/` – kezdőoldal, a csatolt mintából származó Naprendszer-háttérrel
+- `/bolygok` – bolygók adatainak megjelenítése (1/2/4 hasáb) és utazási idő
+- `/hozzaadas` – új bolygó felvitele szerverről lekért típusokkal és URL típusú fényképmezővel
+- `/bolygotorles` – bolygó kiválasztása és törlése megerősítéssel
 
-A kép URL-jének űrlapmezője szerepel a frontendben, és a POST-kérésben is továbbítódik. **A jelenlegi backend nem menti el az `url` mezőt**, ezért a frontend a hozzáadott bolygó képét átmenetileg a böngésző `localStorage` tárolójában őrzi. Tartós, minden felhasználó számára látható mentéshez backend- és adatbázis-módosítás szükséges; a backend mappát ez a változtatás nem érinti.
+A backend jelenlegi végpontjai: `GET /bolygok`, `GET /tipusok`, `POST /ujbolygo`, `DELETE /torles/:id`.
 
-A fénysebességű utazás számítása a PDF mintájának egyszerűsített `1 AU ≈ 1 nap` becslését követi. Ez tudományosan nem valós: fénysebességnél 1 AU kb. 8 perc 19 másodperc.
+## Fontos különbségek a PDF és a meglévő backend között
 
-A Bootstrap 5.3.9 CSS- és JS-fájlja CDN-ről töltődik be; offline futtatáshoz a fájlokat helyben kell kiszolgálni.
+- A frontend elküldi az új bolygó fénykép-URL-jét, **de a backend INSERT lekérdezése nem menti az `url` mezőt**. Emiatt az újonnan felvitt bolygó képe ugyanabban a böngészőben, `localStorage` segítségével jelenhet meg, más eszközön nem. Tartós mentéshez backendmódosítás szükséges; a backend mappát nem változtattuk meg.
+- A mellékelt `ujbolygok.txt` az Eriszt és a Plutót **Törpebolygó** típussal adja meg, de a mintában szereplő típus-adatbázis ezt nem tartalmazza. A legördülő kizárólag a szervertől kapott típusokat mutatja. A típus felvitele adatbázisoldali feladat.
+- Az utazási idő a vizsgaminta **egyszerűsített, 1 AU ≈ 1 nap** elvét követi. A valóságban fénysebességnél 1 AU kb. 8 perc 19 másodperc.
+
+A Bootstrap 5.3.9 CSS- és JS-fájlja CDN-ről töltődik be. Internetkapcsolat szükséges a stíluslaphoz.

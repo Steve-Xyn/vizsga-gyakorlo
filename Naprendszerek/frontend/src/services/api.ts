@@ -1,7 +1,7 @@
 import type { NewPlanet, Planet, PlanetType } from '../models/planet'
 
-// Dev módban a Vite proxy továbbítja a /api kéréseket a localhost:5000 backend felé.
-// Éles telepítéskor a VITE_API_BASE_URL változóval átállítható a backend URL-je.
+// Fejlesztéskor a Vite proxy a localhost:5000 backend felé továbbítja a /api kéréseket.
+// Telepítéskor a VITE_API_BASE_URL környezeti változóval adható meg a szerver címe.
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '')
 
 function errorMessage(data: unknown, status: number): string {
@@ -34,8 +34,16 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   return data as T
 }
 
-export const getPlanets = () => request<Planet[]>('/bolygok')
-export const getTypes = () => request<PlanetType[]>('/tipusok')
+async function getList<T>(path: string): Promise<T[]> {
+  const data = await request<unknown>(path)
+  if (!Array.isArray(data)) {
+    throw new Error('A szerver nem a várt JSON-listát küldte vissza.')
+  }
+  return data as T[]
+}
+
+export const getPlanets = () => getList<Planet>('/bolygok')
+export const getTypes = () => getList<PlanetType>('/tipusok')
 export const createPlanet = (planet: NewPlanet) => request<{ id: number; message: string }>('/ujbolygo', {
   method: 'POST',
   body: JSON.stringify(planet),
