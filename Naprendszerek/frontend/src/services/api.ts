@@ -1,7 +1,4 @@
 import type { NewPlanet, Planet, PlanetType } from '../models/planet'
-
-// Fejlesztéskor a Vite proxy a localhost:5000 backend felé továbbítja a /api kéréseket.
-// Telepítéskor a VITE_API_BASE_URL környezeti változóval adható meg a szerver címe.
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '')
 
 function errorMessage(data: unknown, status: number): string {

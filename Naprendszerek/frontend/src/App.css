@@ -55,3 +55,45 @@
 .form-panel .btn-primary:hover { background: #4e4e89; }
 @media (max-width: 767.98px) { .site-nav { padding: .5rem 1rem; } .site-nav .navbar-collapse { margin-top: .5rem; } .nav-links { align-items: stretch; } .start { min-height: 78vh; } .start-content { padding-top: 1.7rem; } .home-actions { margin-top: 1rem; } .planet-image { height: 210px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+
+.start {
+  min-height: 420px;
+  aspect-ratio: 2.45 / 1;
+  margin: 0 12px 12px;
+  padding: 0 0 20px;
+  justify-content: space-between;
+  background: #080f24 url('/img/solar-system.jpg') center / cover no-repeat;
+}
+.start::before { content: none; }
+.start h1 {
+  margin: 0;
+  padding: 24px 12px 8px;
+  background: rgba(32, 42, 48, .85);
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.2;
+  text-shadow: none;
+}
+.home-actions {
+  width: auto;
+  margin: 0;
+  padding: 0 4%;
+  --bs-gutter-x: clamp(1rem, 8vw, 6rem);
+}
+.home-btn {
+  padding: .35rem .75rem;
+  font-size: 1rem;
+  font-weight: 400;
+  border-radius: .2rem;
+  box-shadow: none;
+}
+.app-shell:has(.start) .site-header { background: var(--page-blue); box-shadow: none; }
+.app-shell:has(.start) .brand,
+.app-shell:has(.start) .site-footer { display: none; }
+.app-shell:has(.start) .site-nav .nav-link.active { background: transparent; }
+.app-shell:has(.start) .site-nav { padding-block: .2rem; }
+@media (max-width: 575.98px) {
+  .start { aspect-ratio: auto; min-height: 65vh; margin-inline: 8px; }
+  .home-actions { --bs-gutter-x: 1rem; }
+}
