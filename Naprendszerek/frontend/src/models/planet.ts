@@ -57,7 +57,7 @@ export function savePlanetImage(name: string, url: string): void {
   try {
     localStorage.setItem(IMAGE_STORAGE_KEY, JSON.stringify({ ...getSavedImages(), [name.trim().toLocaleLowerCase('hu')]: url }))
   } catch {
-    // A helyi tárolás opcionális, a bolygó mentését nem akadályozhatja.
+    
   }
 }
 
@@ -70,8 +70,7 @@ export function planetImage(planet: Planet): string | undefined {
 export const formatValue = (value: number | string): string =>
   String(value).replace('.', ',')
 
-// A PDF mintája 1 AU ~ 1 nap egyszerűsítést alkalmaz.
-// Ez a vizsgafeladat szerinti becslés, nem a valódi fénysebességű utazási idő.
+
 export function estimatedJourney(distance: number | string): string {
   const days = Number(distance)
   if (!Number.isFinite(days) || days < 0) return 'Nem számítható ki az utazási idő.'
